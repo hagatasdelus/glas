@@ -2,6 +2,10 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
+  "constraints": {
+    "rust": "1.100"
+  },
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": false,
