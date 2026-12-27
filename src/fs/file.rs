@@ -195,8 +195,14 @@ mod tests {
 
     #[test]
     fn test_absolutize() {
-        let abs = Path::new("/foo/bar");
-        assert_eq!(absolutize(abs).unwrap(), PathBuf::from("/foo/bar"));
+        // Build an absolute path from the current directory so the assertion
+        // holds on Windows as well, where "/foo/bar" is root-relative without
+        // a drive prefix and is not considered absolute by `Path::is_absolute`.
+        let abs = std::env::current_dir()
+            .expect("failed to get current directory")
+            .join("nonexistent_abs_dir_xyz")
+            .join("bar");
+        assert_eq!(absolutize(&abs).unwrap(), abs);
 
         let rel = Path::new("nonexistent_file_xyz");
         let abs_rel = absolutize(rel).unwrap();
