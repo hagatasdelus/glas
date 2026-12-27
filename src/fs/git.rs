@@ -177,7 +177,7 @@ pub fn load_git_context(target_abs: &Path, show_ignored: bool) -> Result<Option<
         .context("failed to collect git statuses")?;
 
     for status in statuses.iter() {
-        let Some(path) = status.path() else {
+        let Ok(path) = status.path() else {
             continue;
         };
         let kind = GitKind::from_status(status.status());
