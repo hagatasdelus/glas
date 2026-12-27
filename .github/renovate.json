@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "7 days",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "automergeSchedule": ["at any time"],
+  "schedule": ["on monday"],
+  "branchConcurrentLimit": 0,
+  "dependencyDashboard": {
+    "enabled": false
+  },
+  "labels": ["dependencies", "renovate"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["at any time"]
+  },
+  "mode": "full",
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ],
+  "rangeStrategy": "bump",
+  "rebaseWhen": "auto",
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  }
+}
