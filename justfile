@@ -39,4 +39,4 @@ credits:
 
 prerelease: credits
     cargo check
-    git add CHANGELOG.md CREDITS.md Cargo.toml Cargo.lock
+    git add CREDITS.md Cargo.toml Cargo.lock
