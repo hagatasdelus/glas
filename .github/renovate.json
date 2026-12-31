@@ -21,9 +21,24 @@
     "schedule": ["at any time"]
   },
   "mode": "full",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/tagpr\\.yml$/"],
+      "matchStrings": [
+        "cargo install cargo-about --version (?<currentValue>[0-9.]+)"
+      ],
+      "datasourceTemplate": "crate",
+      "packageNameTemplate": "cargo-about"
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "matchPackageNames": ["cargo-about"],
       "automerge": false
     }
   ],
